@@ -1,0 +1,14 @@
+{
+  "source": "Saved output in U_ntitled1ipynb.ipynb; reported by Norah",
+  "split": "D-Fire validation",
+  "images": 3099,
+  "class_name": "fire",
+  "TP": 231,
+  "FP": 6519,
+  "FN": 1945,
+  "precision": 0.03422222222222222,
+  "recall": 0.10615808823529412,
+  "negative_images": 1375,
+  "false_alarm_images": 627,
+  "false_alarm_rate": 0.456
+}

@@ -1,0 +1,54 @@
+{
+  "images": 3099,
+  "settings": {
+    "model": "IDEA-Research/grounding-dino-tiny",
+    "prompt": "fire. smoke.",
+    "threshold": 0.25,
+    "text_threshold": 0.25
+  },
+  "source_sha256": "603ead6df659d6f77f16765fed9da467776d0c7eee1c8d010ac576dbec79e943",
+  "matching": "same class; descending IoU; one-to-one; IoU >= 0.50",
+  "label_policy": "Reject phrases other than exact fire or smoke; no NMS, no score retuning. Diagnostic postprocessing policy chosen after inspecting saved outputs.",
+  "class_metrics": {
+    "smoke": {
+      "tp": 1023,
+      "fp": 4362,
+      "fn": 733,
+      "precision": 0.18997214484679667,
+      "recall": 0.5825740318906606,
+      "f1": 0.2865144937683798
+    },
+    "fire": {
+      "tp": 547,
+      "fp": 1313,
+      "fn": 1629,
+      "precision": 0.2940860215053763,
+      "recall": 0.25137867647058826,
+      "f1": 0.2710604558969277
+    }
+  },
+  "categories": {
+    "neither": 1375,
+    "smoke": 845,
+    "fire,smoke": 705,
+    "fire": 174
+  },
+  "predicted_phrases": {
+    "smoke": 5385,
+    "fire smoke": 552,
+    "fire": 1860
+  },
+  "ambiguous_boxes": 552,
+  "ambiguous_images": 443,
+  "negative_images": 1375,
+  "raw_false_alarm_images": 1350,
+  "accepted_false_alarm_images": 1301,
+  "raw_false_alarm_rate": 0.9818181818181818,
+  "accepted_false_alarm_rate": 0.9461818181818182,
+  "limitations": [
+    "Validation only; supplied split may include related video frames.",
+    "mAP not reported: export was filtered at score 0.25 and contains ambiguous text labels; full class scoring needs a revised export.",
+    "No raw images in archive; cannot independently review visual errors.",
+    "Runtime screenshot shows 28.7 minutes; not a controlled model-only latency benchmark."
+  ]
+}
