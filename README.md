@@ -1,112 +1,77 @@
 # Fire and Smoke Early Detection
 
-**CpE 433 — Fall 2026 | Milestone submission**
+**Kuwait University · CpE 433 · Fall 2026**  
+Asmaa Faleh Alhajri and Norah Nasser Alaqeel
 
-**Team:** Asmaa Faleh Alhajri and Norah Nasser Alaqeel  
-**Repository:** https://github.com/norahalaqeel/Fire-Smoke
+[Final report](Fire_Smoke_Final.pdf) · [Colab demo](https://colab.research.google.com/github/norahalaqeel/Fire-Smoke/blob/main/Demo.ipynb) · [Trained weights](best%20%281%29.pt) · [Data card](DATA_CARD.md) · [Model card](MODEL_CARD%20%281%29.md)
 
-We aim to detect fire and smoke in images and measure false alarms on images containing neither. This milestone includes data preparation, a frozen test inventory, an HSV fire baseline, and validation results from zero-shot Grounding DINO. YOLOv8n fine-tuning and final test evaluation are planned.
+We compared a color detector, zero-shot Grounding DINO Tiny and fine-tuned YOLOv8n. YOLOv8n gave the highest validation recall and fewest alarms. On the frozen test, small flames and indoor smoke remained difficult. This prototype detects regions in still images. It cannot establish time to alarm or replace a certified detector.
 
-## Report and files
+## Run a new image
 
-| File or folder | Purpose |
-|---|---|
-| [Milestone report](Fire_Smoke_Milestone_Corrected.pdf) | Corrected milestone report |
-| [Asmaa_Data_Preparation.ipynb](Asmaa_Data_Preparation.ipynb) | Dataset counts, annotation checks, examples and validation packaging |
-| [U_ntitled1ipynb.ipynb](U_ntitled1ipynb.ipynb) | Norah's HSV detector and validation evaluation, including saved outputs |
-| [Asmaa_Grounding_DINO.ipynb](Asmaa_Grounding_DINO.ipynb) | Original DINO inference code and saved outputs, with setup order corrected |
-| [test_split/](test_split/) | Frozen indoor, negative and combined file lists, SHA-256 checksums and overlap review |
-| [data_preparation/Prepare_250.ipynb](data_preparation/Prepare_250.ipynb) | Preparation of the separate negative subset and test inventory |
-| [results/hsv/metrics.json](results/hsv/metrics.json) | HSV results transcribed from the notebook output |
-| [results/dino/](results/dino/) | Saved DINO predictions/labels archive, evaluator, evaluation notebook and metrics |
+**Colab:** Open [Demo.ipynb](Demo.ipynb), run the first two cells, and select the downloaded project checkpoint when prompted. Run the last cell for each new photo. Colored boxes show model predictions and scores. No training data is required.
 
-Both the DINO inference notebook and its saved predictions are included. The separate evaluation notebook reproduces the metrics without rerunning inference.
-
-## Data
-
-D-Fire class IDs are **0 = smoke, 1 = fire**. An existing empty annotation file means neither class is annotated; a missing file is not a negative label.
-
-| Split | Images |
-|---|---:|
-| Training | 14,122 |
-| Validation | 3,099 |
-| Public D-Fire test | 4,306 |
-
-Our frozen evaluation inventory contains **750 external indoor images** and **250 negative D-Fire test images**. It is separate from the validation results below. The indoor set contains fire and/or smoke in every image; its detection results and the D-Fire negative-set false-alarm rate must be reported separately.
-
-We have not collected team photographs. The change from the proposal and the optional future photograph plan are documented in the report. Overlap screening found no clear duplicates in the reviewed candidates, but does not prove source-video independence.
-
-Sources:
-- [D-Fire original dataset and license](https://github.com/gaia-solutions-on-demand/DFireDataset)
-- [Kaggle copy used for the supplied splits](https://www.kaggle.com/datasets/sayedgamal99/smoke-fire-detection-yolo), version 1
-- [Indoor Fire Smoke Dataset](https://doi.org/10.5281/zenodo.15826133), v1, Arya Krisna Putra, CC BY 4.0
-
-See [test-set documentation](test_split/TEST_SET.md) for selection, class-ID conversion and overlap details. The checksum files verify the frozen list files, not the individual image bytes. Full datasets and model weights are not included.
-
-## Milestone validation results
-
-All results below use **3,099 validation images**, including **1,375 images containing neither fire nor smoke**.
-
-| Measure | HSV (fire only) | Grounding DINO (exact-label policy) |
-|---|---:|---:|
-| Fire TP / FP / FN | 231 / 6,519 / 1,945 | 547 / 1,313 / 1,629 |
-| Fire precision | 3.42% | 29.41% |
-| Fire recall | 10.62% | 25.14% |
-| Smoke precision | Not applicable | 19.00% |
-| Smoke recall | Not applicable | 58.26% |
-| Image false-alarm rate | 45.60% (627/1,375) | 94.62% (1,301/1,375) |
-
-HSV uses H = 5–35, S and V = 100–255, and contour area greater than 500 pixels squared. DINO uses `IDEA-Research/grounding-dino-tiny`, prompt `fire. smoke.`, and box/text thresholds of 0.25.
-
-Evaluation uses same-class, one-to-one matching in descending IoU, with IoU at least 0.50. The DINO diagnostic policy excludes 552 ambiguous `fire smoke` boxes on 443 images and uses no NMS. This policy was chosen after inspecting validation outputs. Before exclusion, the raw DINO false-alarm rate was **98.18% (1,350/1,375)**. HSV detects only fire, whereas DINO detects both classes, so the alarm rates are not a class-equivalent comparison.
-
-The DINO loop took 28.7 minutes on a Colab T4, including processing and saving. This is not model-only latency. These are validation results, not final test performance; mAP is not reported from this filtered export.
-
-## How to reproduce
-
-### Data preparation
-Open `Asmaa_Data_Preparation.ipynb` in Google Colab. Install its dependencies if needed:
-
-```python
-!pip install -q kagglehub pyyaml matplotlib pillow
-```
-
-Run its cells in order. It downloads the specified Kaggle version, checks labels, counts the splits, plots examples and creates `validation.zip`. Keep that large ZIP outside the repository.
-
-### HSV baseline
-Open `U_ntitled1ipynb.ipynb` in Colab and run the cells in order. The first cell is an interactive single-image demonstration. The later cells download the validation archive and evaluate all 3,099 images. If the existing Drive download is unavailable, use `validation.zip` generated by the data notebook and extract it into `validation/`, so that `validation/images` and `validation/labels` exist. Dependencies include OpenCV, NumPy, PyTorch, torchvision and gdown. The notebook includes the original result output.
-
-### DINO inference
-Open `Asmaa_Grounding_DINO.ipynb` in Colab, select a T4 GPU, and run cells in order. Authorize Google Drive when prompted. The notebook saves checkpoints every 50 new images and resumes from a matching saved export. Keep the settings unchanged when resuming. Its saved outputs document the completed 3,099-image run. The Drive setup has been moved before the inference loop so sequential execution can save successfully.
-
-### DINO evaluation from saved predictions
-No GPU or model download is needed. With Python 3, run:
+**Desktop:** Use Python 3.11 with Tk support. From a terminal, clone the repository and run the following commands. On Windows, replace the activation line with `.venv\\Scripts\\activate.bat` in Command Prompt.
 
 ```bash
-cd results/dino
-python evaluate_dino.py DINO_validation_review.zip --out reproduced
+git clone https://github.com/norahalaqeel/Fire-Smoke.git
+cd Fire-Smoke
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install ultralytics==8.4.249
+python tools/demo.py
 ```
 
-Alternatively, open `DINO_Evaluation.ipynb` and follow its instructions. The input archive contains predictions and reference labels, not the raw images. See the local README for the evaluation policy and limitations.
+Choose an unseen JPG or PNG. Both demos use the project checkpoint at 640 pixels, confidence 0.20 and no test-time augmentation (TTA). Only load trusted weights. Use the desktop option for private photos. For the research notebooks, see [requirements.txt](requirements.txt) and their environment cells.
 
-### Frozen inventory checks
-From `test_split/`:
+## Reproduce the tables from saved outputs
+
+Run from the repository root with Python 3. These commands use the standard library and require no GPU.
 
 ```bash
-sha256sum -c test_files.sha256
-sha256sum -c negative_files.sha256
-sha256sum -c all_test_files.sha256
+python results/dino/evaluate_dino.py results/dino/DINO_validation_review.zip --out reproduced/dino
+python tools/tables.py
 ```
 
-## Remaining project work
+The first command matches DINO boxes against labels and writes independent results under `reproduced/dino`. The second rebuilds Tables III, IV, VI and VII from the committed [DINO metrics](results/dino/metrics.json), [HSV counts](results/hsv/metrics.json), [YOLO counts](results/yolo/validation_counts.csv) and [frozen results](YOLO_Final_Results.csv). It recomputes ratios from counts and formats the exported validator scores. It does not retrain models. The YOLO validation counts were transcribed from [the comparison notebook](YOLO_Validation_Comparison.ipynb).
 
-- Fine-tune YOLOv8n using the training data.
-- Check source-video grouping where identifiable.
-- Compare input sizes 640 and 1280, and TTA on/off, across three training seeds.
-- Assess small-flame recall, processing time and bootstrap intervals.
-- Resolve DINO phrase-to-class assignment and duplicate boxes; choose settings using validation.
-- Evaluate the frozen test set after all model and threshold choices are fixed.
+### D-Fire validation · 3,099 images
 
-## Contributions
+| Detector | Fire precision | Fire recall | Smoke precision | Smoke recall | Clean alerts | FAR |
+|---|---:|---:|---:|---:|---:|---:|
+| HSV | 3.42% | 10.62% | — | — | 627 | 45.60% |
+| Grounding DINO | 29.41% | 25.14% | 19.00% | 58.26% | 1,301 | 94.62% |
+| YOLOv8n | **64.84%** | **60.52%** | **76.24%** | **68.91%** | **70** | **5.09%** |
 
-Asmaa prepared the data and frozen test inventories, ran DINO inference and prepared the milestone report. Norah implemented and evaluated the HSV baseline and reviewed detection and false-alarm examples. AI-assisted code was run and reviewed by the team; the saved DINO export was also evaluated using an AI-assisted offline evaluator.
+For each class, match boxes one-to-one at IoU ≥ 0.50. An alarm counts once per clean image with any accepted prediction, out of 1,375. HSV predicts fire only. DINO uses the prompt `fire. smoke.` with both thresholds at 0.25 and exact labels. Before filtering ambiguous phrases, DINO triggered 1,350 alarms (98.18%). YOLO uses confidence 0.20 here. The validator's automatically selected operating point gives different precision and recall.
+
+### Frozen test · 750 indoor positives and 250 clean D-Fire images
+
+| YOLO setting | Precision | Recall | mAP50 | mAP50–95 | FAR | Small-flame recall | Inference |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 640 | 40.32% | 27.00% | 26.44% | 12.48% | 5.60% | 23.68% | 3.91 ms |
+| 640 + TTA | 34.89% | 27.56% | 27.27% | 13.24% | 6.80% | 28.29% | 9.02 ms |
+| 1280 | 27.16% | 24.17% | 20.53% | 9.21% | 18.40% | 45.39% | 13.85 ms |
+
+Precision, recall and AP come from the Ultralytics validator over all 1,000 images. FAR and small-flame recall use confidence 0.20. Of 152 fire boxes covering less than 1% of their frame, the three settings matched 36, 43 and 69. Times are model inference per image on a Tesla T4. At 640 without TTA, 2,000 image bootstrap draws gave 95% intervals of 2.99–8.43% for FAR and 16.78–30.67% for small-flame recall.
+
+Both 640 configurations met the ≤10% FAR target. None reached 60% frozen mAP50. The 66.80% mAP50 in [the TTA validation check](Attempted_Fix_Results.csv) is a D-Fire validation score. DINO was evaluated on validation only.
+
+## Rebuild from images
+
+1. Obtain [D-Fire v1](https://www.kaggle.com/datasets/sayedgamal99/smoke-fire-detection-yolo) and preserve its train, val and test folders. Use [data preparation](Asmaa_Data_Preparation.ipynb) to check the 14,122 training, 3,099 validation and 4,306 test images. The class order is 0 smoke and 1 fire.
+2. Obtain the test folder of [Indoor Fire Smoke Dataset v1](https://doi.org/10.5281/zenodo.15826133) by Arya Krisna Putra ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Follow [the frozen protocol](test_split/TEST_SET.md) for the single class swap, edge correction and 250 blank controls. Verify the inventory with `(cd test_split && sha256sum -c all_test_files.sha256)`. The checksum covers the list. Never remap a prepared copy twice.
+3. For Colab, package `test/images/`, `test/labels/`, `all_test_files.txt` and `data.yaml` at the root of `Frozen_Test_1000.zip`. Copy the combined list from test_split. Use the YAML below. Keep the original filenames and blank negative labels. Keep the dataset outside Git.
+4. Run [HSV](U_ntitled1ipynb.ipynb) and [DINO](Asmaa_Grounding_DINO.ipynb) on validation. For the supplemental frozen HSV experiment, put the prepared ZIP in the repository root and run `python HSV_frozen.py` in the desktop environment with OpenCV and NumPy. This regenerates [counts](HSV_test_counts.csv), [25 cases](HSV_errors_25.csv) and audit.json. The 100-pixel cutoff is a post-hoc diagnostic. The primary cutoff remains 500.
+5. [Train and test YOLO](YOLOv8n_Training_and_TTA.ipynb) in Colab with GPU enabled. Train from yolov8n.pt for 10 epochs, batch 16, size 640 and seed 42 on D-Fire train only. See [training settings](args.yaml) and [epoch log](results.csv). To skip training, upload the project weights and use their actual path in the checkpoint-loading cell. Supply the prepared archive at the upload step. Run the frozen evaluation cells with the same checkpoint for all three settings.
+6. Run [YOLO validation](YOLO_Validation_Comparison.ipynb) for the baseline comparison and [error analysis and validation](YOLOv8n_Error_Analysis_and_Validation.ipynb) for [25 error cases](Error_Analysis_Final.csv), bootstrap intervals and the separate D-Fire TTA comparison. Use the project checkpoint in both. Select the requested files at Colab upload prompts.
+
+```yaml
+path: /content/frozen_test
+train: null
+val: test/images
+test: test/images
+names: [smoke, fire]
+```
+
+This YAML is for evaluation only. Keep the training YAML separate. The indoor subset contains no clean controls, so the reported FAR measures clean D-Fire images only.

@@ -1,0 +1,26 @@
+case,filename,group,missed_fire,false_boxes,missed_after_fix
+1,test/images/14_jpg.rf.78337768187d8eb910732afb64fdfe3e.jpg,no candidate,1,0,1
+2,test/images/18test2762_jpg.rf.2145b49facae8254e677f912bd34f466.jpg,no candidate,1,0,0
+3,test/images/18test2795_jpg.rf.937a6ae588d160f34dca047783fa5200.jpg,no candidate,1,0,0
+4,test/images/20240310_124154_mp4-0002_jpg.rf.e65b71a9b1b85d43f21aa2e2a6d15b67.jpg,no candidate,6,0,6
+5,test/images/20240310_192535_mp4-0010_jpg.rf.6a6f40b0b91cbbc49d1d82d066bb9704.jpg,no candidate,2,0,2
+6,test/images/2227_jpg.rf.94e09fb8ec1cf15a6739b3845c2820fb.jpg,no candidate,1,0,1
+7,test/images/2244_jpg.rf.b4033982f30dc0b9f49b24e6f7cfaa07.jpg,no candidate,1,0,1
+8,test/images/479efd2dda5710094946_jpg.rf.d2e9c91728ad95f894954f253f25ad62.jpg,no candidate,1,0,1
+9,test/images/8test3986_jpg.rf.ccddcc5b94da973f9bc948a5f6231bc2.jpg,no candidate,1,0,1
+10,test/images/8test4042_jpg.rf.97d36295ef3cb3e3b8db1e78e4518ace.jpg,no candidate,1,0,1
+11,test/images/10_jpeg_jpg.rf.ea3390cd1351b70cbe1d49d219cb89ca.jpg,miss despite candidates,1,1,1
+12,test/images/11_jpeg_jpg.rf.047705cee6a070bcf9af75d9f5f8fd5a.jpg,miss despite candidates,3,7,3
+13,test/images/11_jpg.rf.c804bd80624d452cc14a2909fab38324.jpg,miss despite candidates,1,7,1
+14,test/images/1244_jpg.rf.81e79a588a769c79eca987eb5d4a97a3.jpg,miss despite candidates,1,1,1
+15,test/images/126_jpg.rf.fcb273dfbca60ecb48eb027d56e701eb.jpg,miss despite candidates,2,10,2
+16,test/images/1364_jpg.rf.e4f6b38aded8da9a0cbdf36601133d4b.jpg,miss despite candidates,1,2,1
+17,test/images/1365_jpg.rf.4dc2acb8e488972f589c01ad67b32c5f.jpg,miss despite candidates,1,2,1
+18,test/images/1538_jpg.rf.66070658f533af7bfea5085f00bfba25.jpg,miss despite candidates,1,2,1
+19,test/images/163820_jpg.rf.d91c3755e663ccc27add7f410565a95d.jpg,miss despite candidates,1,13,1
+20,test/images/16_jpg.rf.dcc2c53ba03f0e0bf6a60322291685c0.jpg,miss despite candidates,1,3,1
+21,test/images/AoF06728.jpg,negative alarm,0,1,0
+22,test/images/AoF06740.jpg,negative alarm,0,1,0
+23,test/images/AoF06746.jpg,negative alarm,0,20,0
+24,test/images/AoF06764.jpg,negative alarm,0,3,0
+25,test/images/AoF06772.jpg,negative alarm,0,1,0
