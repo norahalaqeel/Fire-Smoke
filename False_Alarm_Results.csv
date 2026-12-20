@@ -1,0 +1,4 @@
+Negative Images,False Alarms,FAR (%),Experiment
+250,14,5.6,640 Without TTA
+250,17,6.8,640 With TTA
+250,46,18.4,1280 Without TTA

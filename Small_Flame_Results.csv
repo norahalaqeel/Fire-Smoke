@@ -1,0 +1,4 @@
+Small Flames,Detected Small Flames,Small Flame Recall (%),Experiment
+152,36,23.68421052631579,640 Without TTA
+152,43,28.289473684210527,640 With TTA
+152,69,45.39473684210526,1280 Without TTA
