@@ -1,0 +1,31 @@
+# Fire and Smoke Early Detection — Python dependencies
+# Original YOLO training runtime: Python 3.13.18, Google Colab, Tesla T4.
+# Install: python -m pip install -r requirements.txt
+# Colab provides google.colab, IPython and the notebook runtime.
+# Fixed YOLO training, sampling and bootstrap seed: 42 (set in notebooks).
+# PyTorch public version pins below allow the platform-specific CPU/CUDA build.
+
+# Versions recorded in the saved YOLO notebook installation/training logs.
+ultralytics==8.4.249
+torch==2.14.1
+torchvision==0.29.1
+kagglehub==1.0.3
+numpy==2.4.6
+opencv-python==5.1.0.95
+Pillow==13.0.0
+PyYAML==6.0.5
+tqdm==4.67.3
+
+# Plotting and tabular analysis: proposed pins; original versions not recorded.
+pandas==2.3.3
+matplotlib==3.10.7
+
+# Grounding DINO: proposed pins; confirm against the original DINO Colab runtime.
+transformers==4.57.3
+timm==1.0.22
+
+# Reproduction note: the original YOLO logs used torch 2.14.1+cu130 and
+# torchvision 0.29.1+cu130 for GPU, and the corresponding +cpu builds for CPU.
+# Use the matching PyTorch installation source for your platform when needed.
+# The proposed pins require team verification before claiming full reproduction;
+# a clean installation of this combined environment has not yet been tested.
